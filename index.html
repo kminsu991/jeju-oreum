@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제주 오름 6곳 소개</title>
+<style>
+  :root {
+    --bg: #f4f7f1;
+    --ink: #1f2a23;
+    --muted: #5c6b61;
+    --card: #ffffff;
+    --line: #dce5d8;
+    --accent: #2f7d4f;
+    --accent-soft: #e3f1e7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(135deg, #2f7d4f, #5aa469);
+    color: #fff;
+    padding: 56px 20px 48px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 12px; font-size: clamp(1.7rem, 5vw, 2.5rem); letter-spacing: -0.02em; }
+  header p { margin: 0 auto; max-width: 640px; opacity: 0.95; }
+  main { max-width: 1040px; margin: 0 auto; padding: 28px 20px 48px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 28px; }
+  .filters button {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    padding: 7px 16px;
+    border-radius: 999px;
+    font: inherit;
+    cursor: pointer;
+  }
+  .filters button[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card h2 { margin: 0; font-size: 1.3rem; }
+  .card h2 span { color: var(--accent); font-size: 0.95rem; margin-right: 6px; }
+  .loc { margin: 0; color: var(--muted); font-size: 0.92rem; }
+  dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 0.95rem; }
+  dt { color: var(--muted); }
+  dd { margin: 0; }
+  dd small { color: var(--muted); }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { background: var(--accent-soft); color: var(--accent); padding: 2px 10px; border-radius: 999px; font-size: 0.85rem; }
+  .story { margin: 0; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 0.95rem; }
+  .tip { margin: 0; background: #fff8e6; border-radius: 8px; padding: 10px 12px; font-size: 0.9rem; }
+  footer { text-align: center; color: var(--muted); font-size: 0.88rem; padding: 0 20px 40px; }
+  .empty { text-align: center; color: var(--muted); grid-column: 1 / -1; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <p id="intro"></p>
+</header>
+<main>
+  <div class="filters" id="filters" role="group" aria-label="추천 계절 필터"></div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer id="note"></footer>
+
+<script>
+const DATA = {
+  title: "제주 오름 6곳 소개",
+  intro: "제주에는 360여 개의 오름이 있습니다. 오름은 화산 활동으로 생긴 작은 산으로, 오르기 부담 없고 정상에서 보는 풍경이 훌륭합니다.",
+  note: "높이와 소요 시간은 자료와 걷는 속도에 따라 조금씩 다릅니다. 방문 전 탐방로 운영 여부를 확인하세요.",
+  oreums: [
+    { id: 1, name: "성산일출봉", location: "서귀포시 성산읍 성산리", elevation_m: 180, relative_height_m: null,
+      walk: { summit_minutes: "20~30", note: "왕복 1시간 내외" }, best_seasons: ["봄", "가을"], season_note: "일출은 사계절 모두 좋음",
+      story: "바닷속 화산 폭발로 솟아오른 봉우리로, 정상의 커다란 분화구가 거대한 성(城)처럼 보여 '성산'이라 불렸으며 지금은 유네스코 세계자연유산으로 보호받고 있습니다.", visit_tip: null },
+    { id: 2, name: "새별오름", location: "제주시 한림읍 금악리", elevation_m: 519.3, relative_height_m: 119,
+      walk: { summit_minutes: "20~30", note: "왕복 40분~1시간" }, best_seasons: ["가을", "늦겨울"], season_note: "가을 억새, 늦겨울 들불축제",
+      story: "저녁 하늘에 외롭게 떠 있는 샛별 같다 하여 '새별'이라 불렀으며, 고려 말 최영 장군이 목호의 난을 진압한 격전지로 전해집니다.", visit_tip: null },
+    { id: 3, name: "다랑쉬오름", location: "제주시 구좌읍 세화리", elevation_m: 382, relative_height_m: 227,
+      walk: { summit_minutes: "20~30", note: "왕복 40분~1시간" }, best_seasons: ["가을", "봄"], season_note: "가을 억새",
+      story: "깊게 팬 둥근 분화구가 달처럼 보여 '달랑쉬'라고도 불렸으며, 인근 다랑쉬굴은 제주 4·3 사건 당시 희생된 이들의 유해가 발견된 곳입니다.", visit_tip: null },
+    { id: 4, name: "용눈이오름", location: "제주시 구좌읍 종달리", elevation_m: 248, relative_height_m: 88,
+      walk: { summit_minutes: "15~20", note: "분화구 둘레까지 돌면 40분~1시간" }, best_seasons: ["봄", "가을"], season_note: "부드러운 능선과 억새",
+      story: "용이 누워 있는 모습 같다 하여 '용눈이'라 불렸으며, 사진가 김영갑이 평생 카메라에 담은 오름으로 유명합니다.",
+      visit_tip: "능선과 분화구 보호를 위해 정해진 탐방로로만 걸어 주세요. 비가 온 뒤에는 길이 미끄러우니 운동화를 신고, 쓰레기는 되가져가 주세요." },
+    { id: 5, name: "따라비오름", location: "서귀포시 표선면 가시리", elevation_m: 342, relative_height_m: 107,
+      walk: { summit_minutes: "20~30", note: "능선을 한 바퀴 돌면 약 1시간" }, best_seasons: ["가을"], season_note: "억새",
+      story: "'땅 할아버지'를 뜻하는 '땅하라비'에서 이름이 왔다는 설이 있으며, 세 개의 분화구와 굽이치는 능선이 아름다워 '오름의 여왕'이라 불립니다.", visit_tip: null },
+    { id: 6, name: "아부오름", location: "제주시 구좌읍 송당리", elevation_m: 301, relative_height_m: 51,
+      walk: { summit_minutes: "5~10", note: "분화구 둘레를 한 바퀴 돌아도 30분 안팎" }, best_seasons: ["가을", "봄"], season_note: "가을 억새",
+      story: "'아버지'를 뜻하는 '아부'에서 이름이 왔다는 설이 있으며, 오름 가운데가 둥글고 깊게 패어 그 안에 삼나무가 둘러선 독특한 모습으로 알려져 있습니다.", visit_tip: null }
+  ]
+};
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+document.title = DATA.title;
+$("title").textContent = DATA.title;
+$("intro").textContent = DATA.intro;
+$("note").textContent = DATA.note;
+
+const seasons = ["봄", "여름", "가을", "겨울"];
+const matches = (o, s) => s === "전체" || o.best_seasons.some((b) => b.includes(s));
+
+function card(o) {
+  const height = o.relative_height_m
+    ? `해발 ${o.elevation_m}m <small>(오름 높이 약 ${o.relative_height_m}m)</small>`
+    : `해발 약 ${o.elevation_m}m`;
+  return `
+    <article class="card">
+      <h2><span>${o.id}</span>${esc(o.name)}</h2>
+      <p class="loc">📍 ${esc(o.location)}</p>
+      <dl>
+        <dt>높이</dt><dd>${height}</dd>
+        <dt>걷는 시간</dt><dd>정상까지 ${esc(o.walk.summit_minutes)}분 <small>(${esc(o.walk.note)})</small></dd>
+        <dt>추천 계절</dt><dd><div class="chips">${o.best_seasons.map((b) => `<span class="chip">${esc(b)}</span>`).join("")}</div><small>${esc(o.season_note)}</small></dd>
+      </dl>
+      <p class="story">${esc(o.story)}</p>
+      ${o.visit_tip ? `<p class="tip">💡 ${esc(o.visit_tip)}</p>` : ""}
+    </article>`;
+}
+
+function render(season) {
+  const list = DATA.oreums.filter((o) => matches(o, season));
+  $("grid").innerHTML = list.length ? list.map(card).join("") : `<p class="empty">해당 계절에 추천하는 오름이 없습니다.</p>`;
+  document.querySelectorAll("#filters button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.s === season)));
+}
+
+$("filters").innerHTML = ["전체", ...seasons].map((s) => `<button type="button" data-s="${s}">${s}</button>`).join("");
+$("filters").addEventListener("click", (e) => { if (e.target.dataset.s) render(e.target.dataset.s); });
+render("전체");
+</script>
+</body>
+</html>
