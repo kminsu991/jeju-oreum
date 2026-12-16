@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>놀멍 메뉴 구조도</title>
+<style>
+  :root {
+    --teal: #0f7c8a; --teal-d: #0a5560; --teal-s: #e3f2f3;
+    --tang: #e8731c; --tang-s: #fff1e3;
+    --ink: #1f2427; --ink-2: #5a6266; --line: #b9c6c8;
+    --sand: #f7f3ec; --card: #ffffff; --opt: #8a9a9d;
+    --red: #d32f2f; --red-s: #fdeceb;
+    --violet: #6a3fb5; --violet-s: #f4effc;
+    --sea: #cfe8ec; --land: #e7efd9; --land-2: #d4e3bf;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--sand); color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", system-ui, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1480px; margin: 0 auto; padding: 28px 20px 48px; }
+  header h1 { margin: 0 0 4px; font-size: clamp(1.4rem, 3.2vw, 2rem); letter-spacing: -0.02em; color: var(--teal-d); }
+  header p { margin: 0; color: var(--ink-2); font-size: 0.95rem; }
+  a { color: var(--teal); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 16px 0 22px; font-size: 0.88rem; color: var(--ink-2); align-items: center; }
+  .legend .sw { display: inline-block; width: 34px; height: 18px; border-radius: 6px; vertical-align: -4px; margin-right: 6px; background: var(--card); }
+  .legend .solid { border: 2px solid var(--teal); }
+  .legend .dash { border: 2px dashed var(--opt); }
+  .pchip { display: inline-flex; align-items: center; gap: 3px; font-size: 0.72rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+  .p-seo { background: #e8eefc; color: #2b4a9a; }
+  .p-min { background: #e9f5e6; color: #2f6b23; }
+  .later { font-size: 0.7rem; font-weight: 700; color: #6f7f82; border: 1px dashed #9aa8aa; border-radius: 999px; padding: 0 6px; white-space: nowrap; }
+  .no { display: inline-block; min-width: 20px; font-weight: 800; color: var(--teal); }
+  .opt .no { color: #7a8a8d; }
+  .link-note { font-size: 0.74rem; color: var(--tang); font-weight: 700; }
+
+  /* ---------- 메뉴 구성 ---------- */
+  .plans { max-width: 980px; margin: 0 auto; }
+  .plan { background: rgba(255,255,255,0.55); border: 1px solid #e3ddd2; border-radius: 22px; padding: 18px 18px 22px; }
+  .plan-head { margin-bottom: 14px; }
+  .plan-head h2 { margin: 0; font-size: 1.15rem; }
+  .plan-head p { margin: 2px 0 0; font-size: 0.84rem; color: var(--ink-2); }
+  .shape { display: inline-block; font-size: 0.72rem; font-weight: 700; background: var(--teal-s); color: var(--teal-d); border-radius: 999px; padding: 1px 8px; margin-left: 4px; vertical-align: 2px; }
+  .plan .why { margin-top: 18px; background: var(--card); border-radius: 14px; padding: 12px 16px; border-left: 4px solid var(--teal); }
+  .plan .why { border-left-color: var(--tang); }
+  .why h3 { margin: 0 0 6px; font-size: 0.95rem; }
+  .why p { margin: 0 0 4px; font-size: 0.86rem; }
+
+  .card.opt, .pin.opt, .chip.opt { border-style: dashed; border-color: var(--opt); background: rgba(255, 255, 255, 0.65); }
+  .card.opt .t { color: var(--ink-2); }
+  .card .t { font-weight: 700; font-size: 0.86rem; }
+  .card .d { font-size: 0.76rem; color: var(--ink-2); margin: 1px 0 4px; }
+  .ps { display: flex; gap: 4px; flex-wrap: wrap; }
+  /* ---------- 지도 ---------- */
+  .mapbox { position: relative; border-radius: 18px; overflow: hidden; background: var(--sea); border: 2px solid var(--tang); aspect-ratio: 16 / 10.5; }
+  .mapbox svg.island { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .maptitle { position: absolute; left: 10px; bottom: 8px; font-size: 0.72rem; font-weight: 800; color: var(--tang); background: #fff; border: 1.5px solid var(--tang); border-radius: 999px; padding: 0 8px; }
+  .chips { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; gap: 5px; flex-wrap: wrap; }
+  .chip { background: #fff; border: 2px solid var(--teal); border-radius: 999px; padding: 1px 9px; font-size: 0.74rem; font-weight: 700; white-space: nowrap; }
+  .chip.on { background: var(--teal); color: #fff; }
+  .chip .no { min-width: 0; margin-right: 2px; }
+  .chip.on .no { color: #fff; }
+  .weather { position: absolute; top: 42px; left: 50%; transform: translateX(-50%); background: #fff7e8; border: 2px solid var(--teal); border-radius: 10px; padding: 3px 10px; font-size: 0.74rem; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  .pin { position: absolute; transform: translate(-50%, -100%); background: #fff; border: 2px solid var(--teal); border-radius: 10px; padding: 3px 8px 4px; font-size: 0.72rem; line-height: 1.3; box-shadow: 0 2px 6px rgba(0,0,0,0.1); white-space: nowrap; }
+  .pin::after { content: ""; position: absolute; left: 50%; bottom: -8px; margin-left: -6px; border: 6px solid transparent; border-top-color: var(--teal); border-bottom: 0; }
+  .pin.opt::after { border-top-color: var(--opt); }
+  .pin b { font-size: 0.78rem; }
+  .pin .sub { display: block; color: var(--ink-2); font-size: 0.68rem; }
+  .fab { position: absolute; right: 10px; bottom: 10px; background: var(--tang); color: #fff; border-radius: 999px; padding: 6px 12px; font-size: 0.8rem; font-weight: 800; box-shadow: 0 3px 10px rgba(232,115,28,0.35); }
+  .fab .no { color: #fff; min-width: 0; }
+  .under { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; margin-top: 12px; }
+  .panel { background: var(--card); border-radius: 14px; border: 1px solid #e6e1d8; padding: 10px 12px; position: relative; }
+  .panel h4 { margin: 0 0 2px; font-size: 0.9rem; }
+  .panel .when { margin: 0 0 8px; font-size: 0.74rem; color: var(--ink-2); }
+  .panel .grab { width: 36px; height: 4px; border-radius: 2px; background: #d3d8d9; margin: -2px auto 8px; }
+  .cards { display: flex; flex-direction: column; gap: 7px; }
+  .card { background: var(--card); border: 2px solid var(--teal); border-radius: 10px; padding: 6px 9px; }
+  .arrow { font-size: 0.72rem; color: var(--ink-2); text-align: center; margin: 6px 0 0; }
+  .start { margin-bottom: 12px; display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; background: var(--card); border: 2px solid var(--tang); border-radius: 14px; padding: 8px 10px; }
+  .start .lbl { flex: 1 1 100%; font-size: 0.86rem; font-weight: 700; }
+  .start .lbl small { font-weight: 400; color: var(--ink-2); }
+  .start .card { flex: 1 1 170px; }
+  /* ---------- 외국인 여행자용 (새로 추가) ---------- */
+  .p-emi { background: #f1ebfb; color: #5a2fa3; }
+  .card.new, .chip.new, .scr.new { border-color: var(--violet) !important; border-style: solid; background: var(--violet-s); }
+  .newtag { font-size: 0.68rem; font-weight: 800; color: #fff; background: var(--violet); border-radius: 999px; padding: 0 7px; white-space: nowrap; }
+  .card.new .no, .chip.new .no { color: var(--violet); }
+  .legend .newsw { border: 2px solid var(--violet); background: var(--violet-s); }
+  .foreign { margin-top: 22px; background: #fff; border-radius: 16px; padding: 14px 16px; border-top: 5px solid var(--violet); }
+  .foreign h3 { margin: 0 0 6px; font-size: 1.05rem; color: #5a2fa3; }
+  .foreign .who { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-size: 0.84rem; color: var(--ink-2); margin-bottom: 10px; }
+  .foreign table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  .foreign th, .foreign td { border-bottom: 1px solid #efe9e0; padding: 7px 8px; text-align: left; vertical-align: top; }
+  .foreign th { background: #f6f2fc; font-size: 0.8rem; }
+  .foreign td.s { font-weight: 800; color: var(--teal-d); white-space: nowrap; }
+  .foreign td.block { color: #7c1d1d; }
+  .foreign td.block b { color: var(--red); }
+  .foreign td.menu b { color: #5a2fa3; }
+  .foreign .ev { margin: 10px 0 0; font-size: 0.8rem; color: var(--ink-2); }
+
+  .src { margin-top: 16px; text-align: center; font-size: 0.78rem; color: var(--ink-2); }
+
+  /* ---------- 이용 흐름도 ---------- */
+  .journey { max-width: 980px; margin: 30px auto 0; background: rgba(255,255,255,0.55); border: 1px solid #e3ddd2; border-radius: 22px; padding: 20px 18px 24px; }
+  .journey > h2 { margin: 0; font-size: 1.25rem; color: var(--teal-d); }
+  .journey .lead { margin: 4px 0 12px; font-size: 0.88rem; color: var(--ink-2); }
+  .scene { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; background: #2f3437; color: #fff; border-radius: 14px; padding: 10px 14px; font-size: 0.86rem; }
+  .scene b { color: #ffd59e; }
+  .jlegend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 12px 0 18px; font-size: 0.8rem; color: var(--ink-2); align-items: center; }
+  .jlegend i { display: inline-block; width: 26px; height: 15px; border-radius: 5px; vertical-align: -3px; margin-right: 5px; background: #fff; }
+  .jlegend .l-scr { border: 2px solid var(--teal); }
+  .jlegend .l-dec { border: 2px solid var(--tang); background: var(--tang-s); transform: rotate(45deg) scale(0.7); border-radius: 3px; width: 16px; }
+  .jlegend .l-risk { border: 2px solid var(--red); background: var(--red-s); }
+  .jlegend .l-opt { border: 2px dashed var(--opt); }
+
+  .fl { display: flex; flex-direction: column; align-items: center; }
+  .arr { position: relative; width: 2px; height: 24px; background: #8d979a; flex: none; }
+  .arr::after { content: ""; position: absolute; left: -5px; bottom: -1px; border: 6px solid transparent; border-top: 7px solid #8d979a; border-bottom: 0; }
+  .arr.red, .arr.red::after { background: var(--red); }
+  .arr.red::after { background: none; border-top-color: var(--red); }
+
+  .ctx { background: #2f3437; color: #fff; border-radius: 999px; padding: 6px 16px; font-size: 0.84rem; font-weight: 700; text-align: center; }
+  .ctx.end { background: var(--teal-d); }
+  .scr { width: min(100%, 440px); background: #fff; border: 2px solid var(--teal); border-radius: 14px; padding: 9px 12px 10px; }
+  .scr .sid { display: inline-block; font-size: 0.68rem; font-weight: 800; color: #fff; background: var(--teal); border-radius: 6px; padding: 0 6px; margin-right: 6px; vertical-align: 1px; }
+  .scr .st { font-weight: 800; font-size: 0.92rem; }
+  .scr .sd { margin: 4px 0 0; font-size: 0.8rem; color: var(--ink-2); }
+  .scr ul { margin: 5px 0 0; padding-left: 18px; font-size: 0.8rem; color: var(--ink-2); }
+  .scr .feat { font-size: 0.68rem; font-weight: 800; color: var(--teal); }
+  .scr.opt { border-style: dashed; border-color: var(--opt); }
+  .dec { width: min(100%, 400px); background: var(--tang-s); border: 2px solid var(--tang); border-radius: 14px; padding: 8px 12px; text-align: center; position: relative; }
+  .dec::before { content: "◆ 선택"; display: block; font-size: 0.68rem; font-weight: 800; color: var(--tang); letter-spacing: 0.04em; }
+  .dec b { font-size: 0.9rem; }
+  .risk { border-color: var(--red) !important; box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.12); }
+  .rnote { margin-top: 8px; background: var(--red-s); border-radius: 10px; padding: 6px 9px; font-size: 0.78rem; color: #7c1d1d; text-align: left; }
+  .rnote b { color: var(--red); }
+  .rnote .fix { display: block; margin-top: 3px; color: var(--ink); }
+  .rnote .fix::before { content: "→ 고치기: "; font-weight: 800; color: var(--teal-d); }
+
+  .lanes { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; padding: 24px 0; }
+  .lanes::before, .lanes::after { content: ""; position: absolute; left: 25%; right: 25%; height: 24px; border: 2px solid #8d979a; }
+  .lanes::before { top: 0; border-bottom: 0; border-radius: 12px 12px 0 0; }
+  .lanes::after { bottom: 0; border-top: 0; border-radius: 0 0 12px 12px; }
+  .lane { display: flex; flex-direction: column; align-items: center; }
+  .lane .fill { flex: 1; width: 2px; background: #8d979a; min-height: 10px; }
+  .choice { font-size: 0.76rem; font-weight: 800; color: var(--tang); background: #fff; border: 1.5px solid var(--tang); border-radius: 999px; padding: 1px 10px; }
+  .choice.red { color: var(--red); border-color: var(--red); }
+  .via { font-size: 0.74rem; color: var(--ink-2); text-align: center; margin: 4px 0 0; }
+
+  .risks { margin-top: 20px; background: #fff; border-radius: 16px; padding: 14px 16px; }
+  .risks h3 { margin: 0 0 8px; font-size: 1rem; color: var(--red); }
+  .risks table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  .risks th, .risks td { border-bottom: 1px solid #efe9e0; padding: 7px 8px; text-align: left; vertical-align: top; }
+  .risks th { background: #fbf3f2; font-size: 0.8rem; }
+  .risks td.n { font-weight: 800; color: var(--red); white-space: nowrap; }
+  @media (max-width: 560px) {
+    .under { grid-template-columns: 1fr; }
+    .mapbox { aspect-ratio: 3 / 4; }
+    .weather { top: 70px; }
+    .pin-bus { left: 50% !important; top: 38% !important; }
+    .pin-food { left: 30% !important; top: 54% !important; }
+    .pin-park { left: 70% !important; top: 67% !important; }
+    .pin-wait { left: 26% !important; top: 76% !important; }
+    .pin-oreum { left: 58% !important; top: 87% !important; }
+    .lanes { grid-template-columns: 1fr; gap: 28px; padding: 8px 0; }
+    .lanes::before, .lanes::after, .lane .fill { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🍊 놀멍 메뉴 구조도 </h1>
+    <p>‘꼭 필요’ 기능 4개로 만든 첫 출시 메뉴 · 근거: <a href="docs/기능목록.md">docs/기능목록.md</a>, <a href="docs/페르소나.md">docs/페르소나.md</a></p>
+  </header>
+
+  <div class="legend" aria-label="범례">
+    <span><i class="sw solid"></i>꼭 필요 (첫 출시)</span>
+    <span><i class="sw dash"></i>있으면 좋음 (출시 직후)</span>
+    <span>① ~ ⑦ 기능 목록 번호</span>
+    <span><b class="pchip p-seo">🚗 윤서아</b> <b class="pchip p-min">🚌 정민호</b> 이 기능이 필요한 핵심 페르소나</span>
+    <span><i class="sw newsw"></i><b class="pchip p-emi">🌐 에밀리</b> 외국인 여행자용 메뉴 (새로 추가)</span>
+  </div>
+
+  <div class="plans">
+
+    <!-- ===================== 메뉴 구성: 제주 지도 한 장 ===================== -->
+    <section class="plan" aria-labelledby="b-title">
+      <div class="plan-head">
+        <div>
+          <h2 id="b-title">제주 지도 한 장 <span class="shape">그림: 지도</span></h2>
+          <p>탭 없이 지도 하나가 첫 화면 — 위의 칩으로 겹쳐 보고, 장소를 누르면 아래에서 카드가 올라옴</p>
+        </div>
+      </div>
+
+      <div class="start">
+        <div class="lbl">🧳 처음 실행 <small>— 고른 값이 지도에 처음 켜질 칩을 정합니다</small></div>
+        <div class="card"><div class="t"><span class="no">②</span>교통수단 고르기</div><div class="d">렌터카면 🅿️ 주차장, 버스면 🚏 정류장 칩이 켜짐</div><div class="ps"><b class="pchip p-seo">🚗 윤서아</b><b class="pchip p-min">🚌 정민호</b></div></div>
+        <div class="card opt"><div class="t"><span class="no">⑥</span>동행 고르기</div><div class="d">지도 위 맛집 핀을 동행 조건으로 거름</div><div class="ps"><span class="later">있으면 좋음</span></div></div>
+        <div class="card new"><div class="t"><span class="no">🌐</span>언어 고르기 <span class="newtag">새로 추가</span></div><div class="d">휴대폰 언어를 읽어 English·中文·日本語를 먼저 제안. 앱 화면·알림·지명이 모두 바뀜</div><div class="ps"><b class="pchip p-emi">🌐 에밀리</b></div></div>
+      </div>
+
+      <div class="mapbox" role="img" aria-label="제주 섬 지도 위에 칩, 날씨 띠, 핀, 내 일정 버튼이 놓인 첫 화면 그림">
+        <svg class="island" viewBox="0 0 400 262" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M42 150 C40 118 70 98 112 88 C150 79 190 70 236 72 C286 74 330 82 356 104 C376 121 374 148 352 166 C326 188 280 200 226 205 C170 210 116 206 80 192 C56 182 43 168 42 150 Z" fill="var(--land)" stroke="#b7c9a0" stroke-width="2"/>
+          <ellipse cx="205" cy="142" rx="52" ry="26" fill="var(--land-2)"/>
+          <ellipse cx="205" cy="142" rx="22" ry="11" fill="#c3d6a8"/>
+          <text x="205" y="146" text-anchor="middle" font-size="9" fill="#6e8456" font-family="sans-serif">한라산</text>
+          <path d="M120 112 C160 104 250 100 320 118" stroke="#ffffff" stroke-width="3" fill="none" stroke-dasharray="1 0"/>
+          <path d="M98 170 C150 186 260 188 330 160" stroke="#ffffff" stroke-width="3" fill="none"/>
+        </svg>
+
+        <div class="chips" aria-hidden="true">
+          <span class="chip on"><span class="no">②</span>🅿️ 주차장</span>
+          <span class="chip"><span class="no">②</span>🚏 버스</span>
+          <span class="chip"><span class="no">①</span>🍜 맛집</span>
+          <span class="chip"><span class="no">①</span>🌿 명소</span>
+          <span class="chip opt"><span class="no">⑥</span>동행 필터</span>
+          <span class="chip new">🌐 EN</span>
+        </div>
+        <div class="weather"><span class="no">④</span>☔ 오후 3시부터 비 → <span class="link-note">일정 다시 짜기</span></div>
+
+        <div class="pin pin-food" style="left:30%; top:60%"><b><span class="no">①</span>🍜 인증 맛집</b><span class="sub">광고 아님 · ③ 1인 12,000원</span></div>
+        <div class="pin pin-bus" style="left:46%; top:42%"><b><span class="no">②</span>🚏 정류장</b><span class="sub">202번 4분 뒤</span></div>
+        <div class="pin pin-park" style="left:76%; top:50%"><b><span class="no">②</span>🅿️ 주차장·입구</b><span class="sub">빈자리 많음</span></div>
+        <div class="pin pin-oreum" style="left:63%; top:74%"><b><span class="no">①</span>🌿 인증 오름</b><span class="sub">방문 인증 후기</span></div>
+        <div class="pin opt pin-wait" style="left:22%; top:83%"><b><span class="no">⑤</span>⏳ 대기 3팀</b><span class="sub">있으면 좋음</span></div>
+
+        <div class="fab"><span class="no">④</span>📅 내 일정</div>
+        <div class="maptitle">첫 화면 = 지도</div>
+      </div>
+
+      <div class="under">
+        <div class="panel">
+          <div class="grab"></div>
+          <h4>📍 장소 카드 (핀을 누르면 아래에서 올라옴)</h4>
+          <p class="when">식당·명소 정보를 한 장에 모읍니다.</p>
+          <div class="cards">
+            <div class="card"><div class="t"><span class="no">①</span>현지인·방문 인증 후기</div><div class="d">광고·협찬 글은 따로 표시</div><div class="ps"><b class="pchip p-seo">🚗 윤서아</b><b class="pchip p-min">🚌 정민호</b></div></div>
+            <div class="card"><div class="t"><span class="no">③</span>메뉴·가격 미리 보기</div><div class="d">메뉴판 사진·가격, 1인 주문 가능 여부</div><div class="ps"><b class="pchip p-min">🚌 정민호</b></div></div>
+            <div class="card"><div class="t"><span class="no">②</span>여기까지 가는 법</div><div class="d">고른 교통수단으로: 주차장·입구 / 버스 도착</div><div class="ps"><b class="pchip p-seo">🚗 윤서아</b><b class="pchip p-min">🚌 정민호</b></div></div>
+            <div class="card opt"><div class="t"><span class="no">⑤</span>실시간 대기·원격 줄서기</div><div class="ps"><span class="later">있으면 좋음</span></div></div>
+            <div class="card opt"><div class="t"><span class="no">⑦</span>명소 정보 (소요 시간·입구·화장실)</div><div class="ps"><span class="later">있으면 좋음</span></div></div>
+            <div class="card new"><div class="t">🌐 후기·메뉴판 번역 <span class="newtag">새로 추가</span></div><div class="d">인증 후기 자동 번역, 메뉴판 사진을 찍으면 메뉴·가격을 내 언어로</div><div class="ps"><b class="pchip p-emi">🌐 에밀리</b></div></div>
+            <div class="card new"><div class="t">🌐 버스 영어 안내 + 내릴 곳 알림 <span class="newtag">새로 추가</span></div><div class="d">정류장 이름 영어·한글 함께, 내리기 한 정거장 전에 진동 알림</div><div class="ps"><b class="pchip p-emi">🌐 에밀리</b></div></div>
+            <div class="card new"><div class="t">🌐 한국어로 보여 주기 <span class="newtag">새로 추가</span></div><div class="d">택시 기사·식당 직원에게 보여 줄 큰 글씨 한국어 화면 (목적지 주소, “1인분 주문돼요?”)</div><div class="ps"><b class="pchip p-emi">🌐 에밀리</b></div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h4>📅 내 일정 (오른쪽 아래 버튼)</h4>
+          <p class="when">저장한 장소가 지도 위에 선으로 이어집니다.</p>
+          <div class="cards">
+            <div class="card"><div class="t"><span class="no">④</span>오늘·내일 동선</div><div class="d">지도 위에 순서와 이동 시간 표시</div><div class="ps"><b class="pchip p-seo">🚗 윤서아</b><b class="pchip p-min">🚌 정민호</b></div></div>
+            <div class="card"><div class="t"><span class="no">④</span>날씨 맞춤 다시 짜기</div><div class="d">비 예보 띠를 누르면 동선 재배치</div><div class="ps"><b class="pchip p-seo">🚗 윤서아</b></div></div>
+            <div class="card"><div class="t"><span class="no">④</span>비 오는 날 실내 코스</div><div class="d">지도에 근처 실내 핀만 남김</div><div class="ps"><b class="pchip p-seo">🚗 윤서아</b></div></div>
+            <div class="card new"><div class="t">🆘 도움 · 대신 연락 <span class="newtag">새로 추가</span></div><div class="d">예약 업체에 보낼 변경 요청을 번역해 문자로 보내기, 1330 관광통역안내 바로 연결</div><div class="ps"><b class="pchip p-emi">🌐 에밀리</b></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="why">
+        <h3>왜 이렇게 구성했나요?</h3>
+        <p>• 제주는 넓은 섬이라 ‘어디가 가깝나’가 먼저입니다. 동선·이동 시간·날씨가 일정 어려움의 84%라, <b>지도 한 장</b>에서 모두 겹쳐 보게 했습니다.</p>
+        <p>• 맛집 핀을 누르면 인증 후기·메뉴·가격·가는 법이 <b>카드 한 장</b>에 모여, 탭을 오가지 않아도 됩니다.</p>
+        <p>• 그래서 그림도 실제 화면처럼 <b>제주 지도</b>로 그렸고, ‘있으면 좋음’(점선)은 지도 칩·핀·카드에 한 줄씩 더하는 방식으로 붙습니다.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== 이용 흐름도 ===================== -->
+  <section class="journey" aria-labelledby="j-title">
+    <h2 id="j-title">🌧️ 이용 흐름: 여행 둘째 날 아침, 비가 오는 날</h2>
+    <p class="lead">핵심 페르소나 <b class="pchip p-seo">🚗 윤서아</b>가 앱을 열어 오늘 일정을 정하기까지. 위의 ‘제주 지도 한 장’ 구성을 기준으로 그렸습니다.</p>
+    <div class="scene">
+      <span>⏰ <b>08:30</b> 애월 숙소</span><span>☔ 창밖에 비, 오후까지 이어진다는 예보</span><span>📌 오늘 일정: 협재 해변 산책 → 점심 → <b>야외 승마 체험(예약해 둠)</b></span>
+    </div>
+    <p class="lead" style="margin-top:8px">왜 윤서아인가: 드라이브 커플·친구 그룹의 47%가 ‘날씨에 맞춰 일정을 바꾸기 어렵다’고 답했고, 페르소나의 앱 쓰는 순간에 “비 예보 알림을 받은 아침 숙소에서”가 들어 있습니다.</p>
+
+    <div class="jlegend" aria-label="흐름도 범례">
+      <span><i class="l-scr"></i>화면 (S1~S8)</span>
+      <span><i class="l-dec"></i>선택 지점</span>
+      <span><i class="l-risk"></i>헤맬 만한 지점 (⚠ 1~4)</span>
+      <span><i class="l-opt"></i>있으면 좋음 기능</span>
+      <span><span class="feat" style="color:var(--teal);font-weight:800">④</span> 기능 목록 번호</span>
+    </div>
+
+    <div class="fl">
+      <div class="ctx">08:30 · 눈을 뜨고 휴대폰을 봄</div>
+      <div class="arr"></div>
+
+      <div class="scr">
+        <div><span class="sid">S1</span><span class="st">잠금 화면 알림</span> <span class="feat">④</span></div>
+        <p class="sd">“☔ 오늘 오후 3시까지 비 — 야외 일정 2곳이 영향을 받아요. 일정을 다시 볼까요?”</p>
+      </div>
+      <div class="arr"></div>
+      <div class="dec"><b>알림을 바로 누를까?</b></div>
+
+      <div class="lanes">
+        <div class="lane">
+          <span class="choice">누른다</span>
+          <div class="arr"></div>
+          <p class="via">바로 S3 ‘내 일정’으로 이동<br>(가장 짧은 길)</p>
+          <div class="fill"></div>
+        </div>
+        <div class="lane">
+          <span class="choice">넘기고, 씻은 뒤 앱을 그냥 연다</span>
+          <div class="arr"></div>
+          <div class="scr risk">
+            <div><span class="sid">S2</span><span class="st">지도 첫 화면</span> <span class="feat">② ④</span></div>
+            <p class="sd">위쪽 칩(🅿️ 주차장 켜짐), 날씨 띠 “☔ 오후 3시까지 비 → 일정 다시 짜기”, 오른쪽 아래 📅 내 일정</p>
+            <div class="rnote"><b>⚠1 날씨 띠를 못 보고 지나침</b> — 칩·핀·띠가 한 화면에 섞여 있어, 비 소식이 지도 장식처럼 보일 수 있음
+              <span class="fix">비가 일정에 영향을 줄 때는 띠 대신 지도 위에 큰 카드로 먼저 띄우기</span></div>
+          </div>
+          <div class="arr"></div>
+          <div class="dec risk"><b>다시 짜러 어디로 갈까?</b>
+            <div class="rnote"><b>⚠2 입구가 두 곳</b> — 날씨 띠와 📅 내 일정 버튼 중 어느 쪽인지 헷갈림
+              <span class="fix">두 곳 모두 같은 S3로 가게 하고, 띠를 누르면 📅 버튼이 함께 반짝이게</span></div>
+          </div>
+          <div class="arr"></div>
+          <p class="via">날씨 띠 또는 📅 내 일정 → S3</p>
+          <div class="fill"></div>
+        </div>
+      </div>
+
+      <div class="scr">
+        <div><span class="sid">S3</span><span class="st">내 일정 · 오늘</span> <span class="feat">④</span></div>
+        <ul>
+          <li>지도 위에 오늘 동선이 선으로 이어짐</li>
+          <li>☔ 표시: 협재 해변 산책, 야외 승마 체험 (비 영향)</li>
+          <li>버튼 두 개: [자동으로 다시 짜기] [직접 바꾸기]</li>
+        </ul>
+      </div>
+      <div class="arr"></div>
+      <div class="dec"><b>어떻게 바꿀까?</b></div>
+
+      <div class="lanes">
+        <div class="lane">
+          <span class="choice">자동으로 다시 짜기</span>
+          <div class="arr"></div>
+          <div class="scr risk">
+            <div><span class="sid">S4</span><span class="st">다시 짠 일정 제안</span> <span class="feat">④</span></div>
+            <ul>
+              <li>해변 산책 → 실내 감귤 체험관, 승마 → 비 그친 뒤 17시 오름 산책</li>
+              <li>바뀐 이동 시간과 날씨 시간대 표시</li>
+            </ul>
+            <div class="rnote"><b>⚠3 예약해 둔 승마 체험은?</b> — 일정에서는 빠졌지만, 업체 예약 취소·변경은 앱 밖에서 따로 해야 해 불안함
+              <span class="fix">예약이 걸린 일정은 빨간 배지로 남기고 ‘업체에 전화·변경 요청’ 버튼을 바로 옆에</span></div>
+          </div>
+          <div class="arr"></div>
+          <div class="dec"><b>이대로 할까?</b></div>
+          <div class="arr"></div>
+          <p class="via">[이대로 좋아요] → S7<br>[한 곳만 바꿀래요] → 오른쪽 ‘직접 바꾸기’로</p>
+          <div class="fill"></div>
+        </div>
+        <div class="lane">
+          <span class="choice">직접 바꾸기</span>
+          <div class="arr"></div>
+          <div class="scr">
+            <div><span class="sid">S5</span><span class="st">지도: 근처 실내 핀만</span> <span class="feat">① ④</span></div>
+            <p class="sd">비 오는 날 실내 코스 — 숙소 30분 안의 인증 카페·박물관·체험관만 남김</p>
+          </div>
+          <div class="arr"></div>
+          <div class="scr risk">
+            <div><span class="sid">S6</span><span class="st">장소 카드</span> <span class="feat">① ② ③</span></div>
+            <ul>
+              <li>① 현지인·방문 인증 후기 (광고 표시)</li>
+              <li>② 여기까지 가는 법: 주차장·입구</li>
+              <li>[오늘 일정에 넣기] 버튼</li>
+            </ul>
+            <div class="rnote"><b>⚠4 넣은 뒤 돌아갈 곳을 잃음</b> — 카드를 닫으면 지도로 돌아가, 일정에 잘 들어갔는지·어느 시간에 들어갔는지 모름
+              <span class="fix">넣자마자 ‘오전 10시 자리에 넣었어요 · 일정 보기’ 안내를 띄우고 S3로 바로 가는 길 주기</span></div>
+          </div>
+          <div class="arr"></div>
+          <div class="dec"><b>더 넣을 곳이 있나?</b></div>
+          <div class="arr"></div>
+          <p class="via">있다 → S5로 돌아가기<br>없다 → S7</p>
+          <div class="fill"></div>
+        </div>
+      </div>
+
+      <div class="scr">
+        <div><span class="sid">S7</span><span class="st">점심 자리 확인</span> <span class="feat">① ③</span></div>
+        <p class="sd">새 동선 근처 인증 맛집 3곳을 메뉴·가격과 함께 제안 → 하나 골라 일정에 넣기</p>
+      </div>
+      <div class="arr"></div>
+      <div class="scr opt">
+        <div><span class="sid" style="background:var(--opt)">+</span><span class="st" style="color:var(--ink-2)">실시간 대기 확인·원격 줄서기</span> <span class="feat" style="color:var(--opt)">⑤ 있으면 좋음</span></div>
+        <p class="sd">고른 식당의 지금 대기 팀 수, 도착 전에 줄 서기</p>
+      </div>
+      <div class="arr"></div>
+
+      <div class="scr">
+        <div><span class="sid">S8</span><span class="st">오늘 일정 확정</span> <span class="feat">② ④</span></div>
+        <p class="sd">지도에 새 동선 표시, 첫 목적지(실내 감귤 체험관) 주차장·입구 안내 시작</p>
+      </div>
+      <div class="arr"></div>
+      <div class="ctx end">08:45 · 오늘 일정 결정, 출발 준비 ✓</div>
+    </div>
+
+    <div class="risks">
+      <h3>⚠ 헤맬 만한 지점 4곳</h3>
+      <table>
+        <thead><tr><th>#</th><th>어디서</th><th>왜 헤매나</th><th>고칠 방법</th></tr></thead>
+        <tbody>
+          <tr><td class="n">⚠1</td><td>S2 지도 첫 화면</td><td>날씨 띠가 칩·핀과 섞여 눈에 안 띔</td><td>일정에 영향을 줄 때는 큰 카드로 먼저 띄우기</td></tr>
+          <tr><td class="n">⚠2</td><td>S2 → S3 선택</td><td>다시 짜기 입구가 날씨 띠·📅 버튼 두 곳</td><td>같은 화면으로 연결하고 📅 버튼을 함께 강조</td></tr>
+          <tr><td class="n">⚠3</td><td>S4 다시 짠 일정</td><td>예약해 둔 야외 체험의 취소·변경을 앱 밖에서 해야 함</td><td>예약 배지와 ‘업체에 변경 요청’ 버튼</td></tr>
+          <tr><td class="n">⚠4</td><td>S6 장소 카드</td><td>일정에 넣은 뒤 결과를 확인할 길이 없음</td><td>‘○시 자리에 넣었어요 · 일정 보기’ 안내</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="foreign">
+      <h3>🌐 외국인 여행자가 따라가면 어디서 막히나</h3>
+      <div class="who"><b class="pchip p-emi">🌐 에밀리 탄 (28, 싱가포르)</b><span>한국어를 읽지 못함 · 친구와 버스·택시로 이동 · 같은 날 아침 08:30, 제주시 호텔에서 비 소식</span></div>
+      <table>
+        <thead><tr><th>화면</th><th>막히는 곳</th><th>추가한 메뉴 (보라색)</th></tr></thead>
+        <tbody>
+          <tr><td class="s">처음 실행</td><td class="block"><b>⛔ 시작부터 한국어</b> — 언어를 고르는 곳이 없어 ‘교통수단 고르기’부터 읽지 못함</td><td class="menu"><b>🌐 언어 고르기</b>: 휴대폰 언어로 먼저 제안, 화면·알림·지명이 모두 바뀜</td></tr>
+          <tr><td class="s">S1 알림</td><td class="block"><b>⛔ 비 소식을 못 알아봄</b> — 한국어 알림이라 광고로 여기고 넘김</td><td class="menu"><b>🌐 언어 고르기</b>를 알림에도 적용</td></tr>
+          <tr><td class="s">S2 지도</td><td class="block"><b>⛔ 지명이 한글뿐</b> — ‘협재·애월’을 구글 지도·표지판과 맞춰 보지 못함. ⚠1(날씨 띠를 못 봄)이 더 심해짐</td><td class="menu"><b>🌐 EN 칩</b>: 지명을 영어·한글로 함께 표시</td></tr>
+          <tr><td class="s">S4 다시 짠 일정</td><td class="block"><b>⛔ 예약 업체에 연락 못 함</b> — ⚠3의 해결책인 ‘업체에 전화’가 한국어 통화라 쓸 수 없음</td><td class="menu"><b>🆘 도움 · 대신 연락</b>: 번역한 변경 요청 문자 보내기, 1330 관광통역안내 연결</td></tr>
+          <tr><td class="s">S6 장소 카드</td><td class="block"><b>⛔ 인증 후기를 읽지 못함</b> — 가장 원하는 ‘현지인 검증 추천’이 한국어 후기라 판단할 수 없음</td><td class="menu"><b>🌐 후기·메뉴판 번역</b></td></tr>
+          <tr><td class="s">S6 → S8 가는 법</td><td class="block"><b>⛔ 버스에서 내릴 곳을 지나침</b> — 정류장 이름·안내 방송이 한국어뿐</td><td class="menu"><b>🌐 버스 영어 안내 + 내릴 곳 알림</b></td></tr>
+          <tr><td class="s">S7 점심</td><td class="block"><b>⛔ 메뉴판이 한국어뿐</b> — 무엇을 얼마에 시키는지 모르고, 직원에게 묻지도 못함</td><td class="menu"><b>🌐 후기·메뉴판 번역</b> + <b>🌐 한국어로 보여 주기</b></td></tr>
+          <tr><td class="s">⑤ 원격 줄서기</td><td class="block"><b>⛔ 한국 휴대폰 번호가 없음</b> — 문자 인증·순서 문자를 받을 수 없음 (있으면 좋음 기능)</td><td class="menu">줄서기를 만들 때 <b>문자 대신 앱 알림</b>으로 순서 받기</td></tr>
+        </tbody>
+      </table>
+      <p class="ev">근거: ‘외국어 안내 부족’을 고른 6명(12%) 중 5명이 버스 이용자이고, 6명 모두 현지인 검증 추천을 원했습니다. 영어 주관식 3건은 버스 노선 영어 정보(2명)와 한국어뿐인 메뉴판(1명)이었습니다. 국적은 설문에서 묻지 않아 추정입니다 · <a href="docs/페르소나.md">페르소나 자세히 보기</a></p>
+    </div>
+  </section>
+
+  <p class="src">⚠ 근거 숫자는 AI를 사용한 가상의 응답 50건이 포함된 설문 결과입니다 · <a href="report.html">설문 리포트</a> · <a href="docs/기획서.md">기획서</a></p>
+</div>
+</body>
+</html>
