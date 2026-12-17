@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>놀멍 · 내게 맞는 제주 오름 찾기</title>
+<meta name="description" content="네 가지 질문에 답하면 오늘 가기 좋은 제주 오름 3곳을 골라 드려요.">
+<style>
+  :root { --bg:#f4f7f1; --ink:#1f2a23; --muted:#5c6b61; --card:#fff; --line:#dce5d8; --accent:#2f7d4f; --deep:#256a42; --soft:#e3f1e7; --orange:#f2a65a; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+  a { color:inherit; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:16px 0; }
+  .logo { font-weight:800; font-size:1.15rem; color:var(--deep); text-decoration:none; }
+  .logo b { color:var(--orange); }
+  nav a.link { font-size:.9rem; color:var(--muted); text-decoration:none; margin-left:16px; }
+  .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; border-radius:999px; padding:14px 26px; box-shadow:0 6px 16px rgba(47,125,79,.25); transition:transform .15s, background .15s; }
+  .btn:hover { background:var(--deep); transform:translateY(-1px); }
+  .btn.ghost { background:#fff; color:var(--deep); box-shadow:none; border:2px solid var(--line); }
+  .btn.ghost:hover { background:var(--soft); }
+
+  .hero { display:grid; grid-template-columns:1.05fr .95fr; gap:32px; align-items:center; padding:28px 0 56px; }
+  .eyebrow { display:inline-block; font-size:.82rem; font-weight:700; color:var(--deep); background:var(--soft); border-radius:999px; padding:4px 12px; }
+  h1 { font-size:clamp(1.9rem,5vw,2.8rem); line-height:1.25; margin:14px 0 12px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--accent); }
+  .lead { color:var(--muted); font-size:1.05rem; margin:0 0 24px; }
+  .cta { display:flex; flex-wrap:wrap; gap:12px; }
+  .hint { font-size:.82rem; color:var(--muted); margin-top:12px; }
+  .collage { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .collage figure { margin:0; position:relative; border-radius:18px; overflow:hidden; background:var(--soft); aspect-ratio:1; box-shadow:0 8px 22px rgba(31,42,35,.12); }
+  .collage figure:nth-child(2) { transform:translateY(18px); } .collage figure:nth-child(3) { transform:translateY(-6px); }
+  .collage img { display:block; width:100%; height:100%; object-fit:cover; }
+  figcaption.ai { position:absolute; right:6px; bottom:5px; font-size:.64rem; color:#fff; background:rgba(31,42,35,.55); border-radius:6px; padding:1px 6px; }
+
+  section { padding:48px 0; }
+  h2 { font-size:clamp(1.4rem,3.5vw,1.9rem); margin:0 0 6px; letter-spacing:-.01em; }
+  .sub { color:var(--muted); margin:0 0 28px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px; }
+  .card .ic { font-size:1.7rem; }
+  .card h3 { margin:8px 0 4px; font-size:1.05rem; }
+  .card p { margin:0; color:var(--muted); font-size:.93rem; }
+  .steps { counter-reset:s; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .steps li { list-style:none; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 16px; position:relative; }
+  .steps li::before { counter-increment:s; content:counter(s); position:absolute; top:-12px; left:14px; width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; background:var(--accent); color:#fff; font-size:.85rem; font-weight:700; }
+  .steps b { display:block; margin-bottom:2px; }
+  .steps span { font-size:.85rem; color:var(--muted); }
+  ul.steps { padding:0; margin:0; }
+
+  .band { background:linear-gradient(135deg,#2f7d4f,#256a42); color:#fff; border-radius:24px; padding:40px 28px; text-align:center; }
+  .band h2 { color:#fff; } .band p { margin:8px 0 22px; opacity:.92; }
+  .band .btn { background:#fff; color:var(--deep); box-shadow:none; }
+
+  .roadmap { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  .roadmap div { background:var(--card); border:1px dashed #b9c9bd; border-radius:14px; padding:14px 16px; font-size:.92rem; }
+  .roadmap b { color:var(--deep); }
+  .tag { display:inline-block; font-size:.7rem; font-weight:700; border-radius:6px; padding:0 7px; margin-right:6px; }
+  .tag.now { background:var(--soft); color:var(--deep); } .tag.soon { background:#fff3e0; color:#9a5a12; }
+
+  .notice { background:#fff8e6; border:1px solid #f0dfae; border-radius:14px; padding:14px 16px; font-size:.86rem; color:#6b5415; }
+  footer { padding:32px 0 48px; color:var(--muted); font-size:.82rem; text-align:center; }
+
+  @media (max-width:760px) {
+    .hero { grid-template-columns:1fr; padding-top:8px; }
+    .grid3, .roadmap { grid-template-columns:1fr; }
+    .steps { grid-template-columns:1fr 1fr; }
+    nav a.link { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#top">🍊 놀<b>멍</b></a>
+    <div><a class="link" href="#how">이용 방법</a><a class="link" href="#features">기능</a><a class="link" href="index.html">오름 목록</a></div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div>
+      <span class="eyebrow">제주 오름 추천 도우미</span>
+      <h1>질문 네 개면,<br><em>오늘 갈 오름 3곳</em>이 정해져요</h1>
+      <p class="lead">누구와 가는지, 얼마나 걸을 수 있는지, 시간은 얼마나 있는지, 어떤 풍경이 좋은지. 고른 답에 맞는 오름을 이유와 함께 보여 드려요. ('놀멍'은 제주 말로 '놀면서'예요.)</p>
+      <div class="cta">
+        <a class="btn" href="taste.html">🧭 내 오름 찾아보기</a>
+        <a class="btn ghost" href="index.html">오름 27곳 둘러보기</a>
+      </div>
+      <p class="hint">회원가입 없이 1분 안에 끝나요.</p>
+    </div>
+    <div class="collage" aria-label="오름 일러스트">
+      <figure><img src="images/seongsan-ilchulbong.png" alt="성산일출봉 일러스트"><figcaption class="ai">AI로 만든 이미지</figcaption></figure>
+      <figure><img src="images/saebyeol-oreum.png" alt="새별오름 일러스트"><figcaption class="ai">AI로 만든 이미지</figcaption></figure>
+      <figure><img src="images/darangswi-oreum.png" alt="다랑쉬오름 일러스트"><figcaption class="ai">AI로 만든 이미지</figcaption></figure>
+      <figure><img src="images/yongnuni-oreum.png" alt="용눈이오름 일러스트"><figcaption class="ai">AI로 만든 이미지</figcaption></figure>
+    </div>
+  </header>
+
+  <section id="how">
+    <h2>이렇게 써요</h2>
+    <p class="sub">버튼만 누르면 돼요. 글을 쓸 필요가 없어요.</p>
+    <ul class="steps">
+      <li><b>누구와 가나요?</b><span>혼자 · 커플 · 가족 · 친구</span></li>
+      <li><b>얼마나 걸을까요?</b><span>가볍게 · 보통 · 많이 걸어도 좋아요</span></li>
+      <li><b>시간은요?</b><span>1~2시간 · 반나절 · 하루 종일</span></li>
+      <li><b>어떤 풍경이요?</b><span>바다 · 일출·노을 · 억새 · 숲길</span></li>
+    </ul>
+  </section>
+
+  <section id="features">
+    <h2>놀멍이 해 주는 일</h2>
+    <p class="sub">지금 바로 써 볼 수 있는 기능이에요.</p>
+    <div class="grid3">
+      <div class="card"><div class="ic">🏔️</div><h3>오름 27곳 한눈에</h3><p>지역·난이도·동행·분위기로 걸러 보고, 오르는 시간과 비 오는 날 가능 여부를 확인해요.</p></div>
+      <div class="card"><div class="ic">💬</div><h3>이유가 있는 추천</h3><p>내가 고른 답에 맞춰 3곳을 골라 왜 맞는지 한 줄로 알려 드려요. AI에게 코스 설명을 받을 수도 있어요.</p></div>
+      <div class="card"><div class="ic">📋</div><h3>친구에게 바로 공유</h3><p>결과 복사하기를 누르면 카톡에 붙여 넣기 좋은 글이 만들어져요.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="band">
+      <h2>오늘 어디 갈지 아직 못 정했다면</h2>
+      <p>네 번만 누르면 후보가 나와요.</p>
+      <a class="btn" href="taste.html">지금 시작하기</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>앞으로 더할 기능</h2>
+    <p class="sub">설문에서 여행자들이 가장 불편하다고 한 것들이에요. 아직 만들고 있어요.</p>
+    <div class="roadmap">
+      <div><span class="tag now">지금</span><b>오름 추천</b> — 위 기능은 지금 쓸 수 있어요.</div>
+      <div><span class="tag soon">준비 중</span><b>비 오는 날 코스 바꾸기</b> — 비가 오면 갈 만한 곳으로 바로 바꿔 드려요.</div>
+      <div><span class="tag soon">준비 중</span><b>가까운 오름끼리 묶기</b> — 같은 지역 오름으로 하루 코스를 짜 드려요.</div>
+      <div><span class="tag soon">준비 중</span><b>길·주차·식당 안내</b> — 오름 근처 주차장과 믿을 만한 식당 정보예요.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="notice">
+      <b>알려 드려요.</b> 오름 정보는 AI가 정리한 초안이라 공식 자료와 대조하지 않았어요. 오르는 시간과 탐방로 운영은 달라질 수 있으니 가시기 전에 공식 안내를 확인해 주세요. 그림은 AI로 만든 일러스트이고 실제 모습과 다를 수 있어요.
+    </div>
+  </section>
+
+  <footer>🍊 놀멍 · 제주 오름 추천 도우미 (시범 버전)</footer>
+</div>
+</body>
+</html>

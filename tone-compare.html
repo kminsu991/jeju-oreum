@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>추천 이유 말투 비교</title>
+<style>
+  :root { --bg:#f4f7f1; --ink:#1f2a23; --muted:#5c6b61; --line:#dce5d8; --accent:#2f7d4f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif; line-height:1.6; }
+  header { background:linear-gradient(135deg,#2f7d4f,#5aa469); color:#fff; padding:26px 20px; }
+  header h1 { margin:0 0 6px; font-size:1.5rem; } header p { margin:0; opacity:.95; }
+  main { max-width:1180px; margin:0 auto; padding:18px 16px 40px; }
+  .taste { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin-bottom:14px; }
+  .warn { background:#fff4f2; border:1px solid #f1c4bd; color:#7c2a1d; border-radius:10px; padding:8px 12px; font-size:.86rem; margin-bottom:16px; }
+  .cols { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; align-items:start; }
+  .col { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px; }
+  .col h2 { margin:0 0 2px; font-size:1.1rem; } .col .feat { margin:0 0 12px; color:var(--muted); font-size:.86rem; }
+  .c1 h2 { color:#1d4f78; } .c2 h2 { color:#b36b00; } .c3 h2 { color:#5a3fa0; }
+  .card { border-top:1px dashed var(--line); padding:10px 0; } .card:first-of-type { border-top:0; }
+  .card h3 { margin:0 0 4px; font-size:1rem; } .card h3 small { font-weight:400; color:var(--muted); }
+  .r { margin:0 0 4px; padding:7px 10px; border-radius:8px; font-size:.93rem; }
+  .c1 .r { background:#e4f0fa; } .c2 .r { background:#fff3dc; } .c3 .r { background:#f1ecfa; }
+  .course { margin:0; font-size:.88rem; color:#3a4a40; }
+  .basis { margin-top:18px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; font-size:.86rem; color:var(--muted); }
+  @media (max-width: 860px) { .cols { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header><h1>🗣 추천 이유 말투 비교</h1><p>같은 취향, 같은 추천 3곳을 세 가지 말투로 썼어요.</p></header>
+<main>
+  <div class="taste"><b>고른 취향</b> · 커플 · 보통 · 반나절 · 바다 전망 &nbsp;→&nbsp; 규칙 추천 3곳: 당산봉, 별도봉, 우도봉</div>
+  <div class="warn">⚠ <b>docs/콘셉트.md가 없어서</b> ③은 앱 이름 ‘놀멍’(제주 말로 ‘놀면서’)에서 따온 임시 캐릭터 <b>‘놀멍이’</b>로 만들었어요. 제주 말투(마씸, 보멍, 봅서예 등)는 AI가 쓴 것이라 맞는지 확인이 필요해요. 콘셉트 문서를 주시면 그 캐릭터로 다시 쓸게요.</div>
+  <div class="cols">
+    <section class="col c1">
+      <h2>① 정보 전달형</h2><p class="feat">사실·숫자 중심, 짧고 건조하게</p>
+      <div class="card"><h3>1. 당산봉 <small>서 · 약 25분 · 쉬움</small></h3><p class="r">커플 동행 가능. 약 25분으로 보통 걸음 기준(30분 이내)에 맞고, 바다 전망과 노을 풍경이 있습니다.</p><p class="course">차귀도와 서쪽 바다를 보는 코스. 반나절 일정의 한 곳으로 적합합니다.</p></div>
+      <div class="card"><h3>2. 별도봉 <small>북 · 약 15분 · 쉬움</small></h3><p class="r">커플 동행 가능. 약 15분, 바다 전망과 산책 코스입니다.</p><p class="course">사라봉 옆 해안 산책로. 바람이 강한 날은 피하는 것이 좋습니다.</p></div>
+      <div class="card"><h3>3. 우도봉 <small>동 · 약 15분 · 쉬움</small></h3><p class="r">커플 동행 가능. 약 15분, 바다 전망과 산책 코스입니다.</p><p class="course">우도에서 바다를 내려다보는 오름. 배편은 날씨의 영향을 받습니다.</p></div>
+    </section>
+    <section class="col c2">
+      <h2>② 친근한 친구형</h2><p class="feat">반말에 가까운 편한 말투, 추천하는 느낌</p>
+      <div class="card"><h3>1. 당산봉 <small>서 · 약 25분 · 쉬움</small></h3><p class="r">둘이 걷기 딱 좋아! 25분이면 올라가고, 노을 시간에 맞추면 분위기까지 챙길 수 있어.</p><p class="course">서쪽 바다랑 차귀도가 쭉 보여. 천천히 올라가서 한참 구경하다 와.</p></div>
+      <div class="card"><h3>2. 별도봉 <small>북 · 약 15분 · 쉬움</small></h3><p class="r">부담 제로야. 15분이면 끝이고, 바다 따라 걷는 길이라 수다 떨면서 가기 좋아.</p><p class="course">사라봉 옆이라 같이 묶어서 가도 괜찮아. 바람 센 날만 조심해!</p></div>
+      <div class="card"><h3>3. 우도봉 <small>동 · 약 15분 · 쉬움</small></h3><p class="r">우도까지 가는 김에 올라가 봐! 15분이면 되고 섬 바다가 한눈에 들어와.</p><p class="course">배는 날씨 보고 타야 하니까 가기 전에 꼭 확인해!</p></div>
+    </section>
+    <section class="col c3">
+      <h2>③ 캐릭터형 <small style="font-weight:400">(임시 ‘놀멍이’)</small></h2><p class="feat">제주 말을 살짝 섞은 도우미 캐릭터</p>
+      <div class="card"><h3>1. 당산봉 <small>서 · 약 25분 · 쉬움</small></h3><p class="r">혼저 옵서예! 25분만 걸으멍 가민 서쪽 바다가 활짝 보염수다. 노을 질 때 둘이 오면 딱 좋아마씸.</p><p class="course">놀멍 쉬멍 올라가 봅서. 차귀도까지 보염수다.</p></div>
+      <div class="card"><h3>2. 별도봉 <small>북 · 약 15분 · 쉬움</small></h3><p class="r">15분이민 충분허우다. 바당 보멍 천천히 걷당 보민 어느새 한 바퀴 마씸.</p><p class="course">사라봉 옆이난 같이 걸어 봅서. 바람 센 날은 조심헙서예.</p></div>
+      <div class="card"><h3>3. 우도봉 <small>동 · 약 15분 · 쉬움</small></h3><p class="r">우도까지 건너왔으민 15분만 올라 봅서. 섬이영 바당이 다 보염수다.</p><p class="course">배 시간은 날씨 보멍 확인헙서예.</p></div>
+    </section>
+  </div>
+  <div class="basis">사용한 사실은 모두 oreums.json 값입니다(지역·시간·난이도·태그·소개·비 오는 날 메모). 세 말투 모두 목록에 없는 정보는 넣지 않았어요. 당산봉·별도봉·우도봉은 ‘확인 필요(보통)’ 표시가 있는 오름이라 방문 전 공식 안내 확인이 필요합니다.</div>
+</main>
+</body>
+</html>

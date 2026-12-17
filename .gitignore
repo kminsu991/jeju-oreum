@@ -1,0 +1,19 @@
+# AI 연결 설정·키 — GitHub에 올리지 않음
+# (견본은 config.example.js, 설명은 docs/AI연결구조.md)
+config.js
+config.local.js
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*credential*
+*token*
+api-key*
+apikey*
+
+# Word·Excel이 열려 있을 때 생기는 임시 파일
+~$*
+
+# 테스트 서버 요청·답 임시 파일
+server/queue/
